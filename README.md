@@ -10,7 +10,9 @@ python compress.py events.log --min-count 2
 3 job <number> failed
 ```
 
-The command exits with status 0. It groups local text by two simple token patterns. It does not decide whether a message is malicious or collect logs.
+## How it works
+
+The command reads a local text log, replaces decimal numbers and UUIDs with placeholders, and counts the resulting message shapes. It prints shapes that meet the minimum count, with the most common shape first. The output gives an analyst a shorter list to inspect while leaving the original log untouched.
 
 ## Test
 
@@ -20,4 +22,4 @@ python test_compress.py
 
 The tool uses only the Python standard library and local files.
 
-What is not built yet is listed in [ROADMAP.md](ROADMAP.md).
+Further work is tracked in [ROADMAP.md](ROADMAP.md).
